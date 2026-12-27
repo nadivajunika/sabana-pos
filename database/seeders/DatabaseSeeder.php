@@ -11,12 +11,20 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Hanya mengisi database yang masih kosong, aman dijalankan tiap deploy.
+        if (User::exists()) {
+            return;
+        }
+
+        $ownerPassword = $this->initialPassword('OWNER_PASSWORD');
+        $kasirPassword = $this->initialPassword('KASIR_PASSWORD');
+
         User::firstOrCreate(
             ['username' => 'owner'],
             [
                 'name' => 'Pemilik Sabana',
                 'email' => 'owner@sabana.local',
-                'password' => 'password123',
+                'password' => $ownerPassword,
                 'role' => 'owner',
                 'is_active' => true,
             ]
@@ -27,7 +35,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Staff Kasir',
                 'email' => 'kasir@sabana.local',
-                'password' => 'password123',
+                'password' => $kasirPassword,
                 'role' => 'cashier',
                 'is_active' => true,
             ]
@@ -68,5 +76,20 @@ class DatabaseSeeder extends Seeder
                 $product->update(['image' => $image]);
             }
         }
+    }
+
+    private function initialPassword(string $key): string
+    {
+        $password = env($key);
+
+        if ($password) {
+            return $password;
+        }
+
+        if (app()->isProduction()) {
+            throw new \RuntimeException("{$key} belum diisi.");
+        }
+
+        return 'password123';
     }
 }

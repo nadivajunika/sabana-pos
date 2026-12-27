@@ -171,6 +171,7 @@
                 </button>
             </form>
 
+            @unless(app()->isProduction())
             <div class="demo-box anim-stagger-3">
                 <div class="demo-box-head">
                     <b>Akun Demo Operasional</b>
@@ -187,6 +188,7 @@
                     </button>
                 </div>
             </div>
+            @endunless
         </div>
     </div>
 
