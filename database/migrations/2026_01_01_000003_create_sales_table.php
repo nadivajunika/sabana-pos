@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration {public function up():void{Schema::create('sales',function(Blueprint $t){$t->id();$t->string('invoice_number')->unique();$t->foreignId('cashier_id')->constrained('users')->restrictOnDelete();$t->decimal('subtotal',12,2);$t->decimal('discount',12,2)->default(0);$t->decimal('total',12,2);$t->enum('payment_method',['cash','qris']);$t->decimal('paid_amount',12,2);$t->decimal('change_amount',12,2)->default(0);$t->enum('status',['pending','completed','cancelled'])->default('completed');$t->text('notes')->nullable();$t->timestamps();});}public function down():void{Schema::dropIfExists('sales');}};
